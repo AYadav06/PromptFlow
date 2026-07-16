@@ -1,10 +1,18 @@
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import './App.css'
+import Dashboard from './components/Dashboard'
 
 function App() {
   return (
-    <>
-     <div>hello</div>    
-    </>
+    <BrowserRouter>
+     <Routes>
+      <Route path='/create-workflow' element={<Dashboard />} />
+     </Routes>
+    
+    </BrowserRouter> 
+  
+  
+  
   )
 }
 
