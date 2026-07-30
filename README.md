@@ -1,159 +1,140 @@
-# Turborepo starter
+# PromptFlow ⚡
 
-This Turborepo starter is maintained by the Turborepo core team.
+PromptFlow is a modern, full-stack visual workflow automation builder designed for AI prompts and task orchestration. It enables users to visually connect triggers and actions, manage AI execution flows, and automate prompt chains through an intuitive node-based canvas interface.
 
-## Using this example
+---
 
-Run the following command:
+## 🚀 Features
 
-```sh
-npx create-turbo@latest
+- **Visual Workflow Builder**: Interactive drag-and-drop node graph powered by `@xyflow/react` (React Flow) for creating custom prompt pipelines.
+- **Triggers & Actions Engine**: Configure custom triggers (webhooks, schedules, events) and actions (AI completion, transformations, API calls).
+- **User Dashboard**: Manage workflows, track execution history, and inspect execution details.
+- **Authentication System**: Secure JWT-based user authentication and protected routing.
+- **Monorepo Architecture**: High-performance workspace structure powered by Turborepo and pnpm.
+
+---
+
+## 🛠️ Tech Stack
+
+### **Frontend (`apps/web`)**
+- **Framework**: [React 19](https://react.dev/) + [Vite](https://vitejs.dev/)
+- **Workflow Graph**: [@xyflow/react](https://reactflow.dev/)
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
+- **Icons**: [Lucide React](https://lucide.dev/)
+- **Routing**: [React Router v7](https://reactrouter.com/)
+
+### **Backend (`apps/api`)**
+- **Framework**: [Express v5](https://expressjs.com/) (TypeScript)
+- **Database ORM**: [Mongoose](https://mongoosejs.com/)
+- **Authentication**: JWT (`jsonwebtoken`) & `bcryptjs`
+- **Runner**: `tsx` (watch mode in dev)
+
+### **Shared Packages (`packages/`)**
+- `@repo/db`: Shared Mongoose models & database layer.
+- `@repo/ui`: Shared React UI component library.
+- `@repo/typescript-config`: Shared TypeScript configuration files.
+- `@repo/eslint-config`: Standardized ESLint rule sets.
+
+---
+
+## 📁 Repository Structure
+
+```
+promptFlow/
+├── apps/
+│   ├── api/          # Express API server (Authentication, Workflows, Execution APIs)
+│   └── web/          # React 19 visual workflow builder frontend app
+├── packages/
+│   ├── db/           # Shared Mongoose database models & connection handler
+│   ├── ui/           # Shared UI component library
+│   ├── eslint-config/# Centralized ESLint configurations
+│   └── typescript-config/# Shared tsconfig presets
+├── package.json      # Root package manifest
+├── pnpm-workspace.yaml # pnpm monorepo workspace definition
+└── turbo.json        # Turborepo task pipeline configuration
 ```
 
-## What's inside?
+---
 
-This Turborepo includes the following packages/apps:
+## 🏁 Getting Started
 
-### Apps and Packages
+### **Prerequisites**
+Ensure you have the following installed on your machine:
+- **Node.js**: `>= 18.0.0`
+- **pnpm**: `>= 9.0.0`
+- **MongoDB**: Local MongoDB instance or MongoDB Atlas connection string
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
-
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
-
-### Utilities
-
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo build
+### **1. Clone the repository**
+```bash
+git clone <repository-url>
+cd promptFlow
 ```
 
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo build
-pnpm dlx turbo build
-pnpm exec turbo build
+### **2. Install dependencies**
+```bash
+pnpm install
 ```
 
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+### **3. Environment Setup**
+Create a `.env` file inside `apps/api/` (or copy from `.env` template):
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo build --filter=docs
+```env
+PORT=3000
+MONGO_URL=mongodb://localhost:27017/promptflow
+JWT_SECRET=your_jwt_secret_here
+JWT_EXPIRES_IN=7d
 ```
 
-Without global `turbo`:
+### **4. Start Development Servers**
+Run both the frontend and backend simultaneously using Turborepo:
 
-```sh
-npx turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-pnpm exec turbo build --filter=docs
+```bash
+pnpm dev
 ```
 
-### Develop
+- **Frontend Application**: `http://localhost:5173` (or port specified by Vite)
+- **Backend API Server**: `http://localhost:3000`
 
-To develop all apps and packages, run the following command:
+---
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
+## 📜 Available Scripts
 
-```sh
-cd my-turborepo
-turbo dev
-```
+Run commands from the root directory using `pnpm`:
 
-Without global `turbo`, use your package manager:
+| Command | Description |
+| :--- | :--- |
+| `pnpm dev` | Starts all applications in development mode with hot-reloading |
+| `pnpm build` | Builds all packages and applications for production |
+| `pnpm lint` | Runs ESLint across all projects |
+| `pnpm format` | Formats code files using Prettier |
+| `pnpm check-types` | Performs TypeScript type checking across the monorepo |
 
-```sh
-cd my-turborepo
-npx turbo dev
-pnpm exec turbo dev
-pnpm exec turbo dev
-```
+### **Filter by Specific Workspace**
+To target a specific application or package using Turborepo filters:
 
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo dev --filter=web
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo dev --filter=web
+```bash
+# Run web frontend only
 pnpm exec turbo dev --filter=web
-pnpm exec turbo dev --filter=web
+
+# Run backend API only
+pnpm exec turbo dev --filter=api
+
+# Build database package only
+pnpm exec turbo build --filter=@repo/db
 ```
 
-### Remote Caching
+---
 
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
+## 🤝 Contributing
 
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
+1. Fork the repository.
+2. Create your feature branch (`git checkout -b feature/amazing-feature`).
+3. Commit your changes (`git commit -m 'Add amazing feature'`).
+4. Push to the branch (`git push origin feature/amazing-feature`).
+5. Open a Pull Request.
 
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
+---
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
+## 📄 License
 
-```sh
-cd my-turborepo
-turbo login
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo login
-pnpm exec turbo login
-pnpm exec turbo login
-```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo link
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo link
-pnpm exec turbo link
-pnpm exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+This project is licensed under the MIT License.

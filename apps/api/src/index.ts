@@ -1,22 +1,21 @@
-import express from "express"
 import dotenv from "dotenv";
-import mongoose from "mongoose";
+import app from "./app.js";
+import { initDatabase } from "./config/db.js";
+
 dotenv.config();
 
-
-const app=express();
 const PORT = process.env.PORT || 5000;
-const MONGO_URI = process.env.MONGO_URI!;
 
 async function startServer() {
   try {
-    console.log("✅ MongoDB Connected");
+    await initDatabase();
 
     app.listen(PORT, () => {
-      console.log(`🚀 Server running on http://localhost:${PORT}`);
+      console.log(`🚀 PromptFlow API Server running on http://localhost:${PORT}`);
+      console.log(`⚡ Health Check: http://localhost:${PORT}/api/v1/health`);
     });
   } catch (error) {
-    console.error("❌ Failed to connect to MongoDB:", error);
+    console.error("❌ Failed to start PromptFlow API server:", error);
     process.exit(1);
   }
 }

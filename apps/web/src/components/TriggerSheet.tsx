@@ -13,9 +13,15 @@ import { Button } from '@repo/ui/components/button'
 
 type TriggerType = 'manual' | 'webhook'
 
+export interface TriggerFormData {
+  title: string
+  type: TriggerType
+}
+
 interface TriggerProps {
   open: boolean
   onOpenChange: (open: boolean) => void
+  onSaveTrigger?: (data: TriggerFormData) => void
 }
 
 const triggerTypes: {
@@ -38,7 +44,7 @@ const triggerTypes: {
   },
 ]
 
-export function TriggerSheet({ open, onOpenChange }: TriggerProps) {
+export function TriggerSheet({ open, onOpenChange, onSaveTrigger }: TriggerProps) {
   const [title, setTitle] = React.useState('')
   const [selectedType, setSelectedType] = React.useState<TriggerType>('manual')
   const [typeOpen, setTypeOpen] = React.useState(false)
@@ -50,25 +56,25 @@ export function TriggerSheet({ open, onOpenChange }: TriggerProps) {
       <SheetContent
         side="right"
         showCloseButton={false}
-        className="!w-[400px] !max-w-[400px] !p-0 !gap-0 bg-canvas border-l border-border-subtle flex flex-col"
+        className="w-full sm:w-[420px] max-w-full sm:max-w-[420px] !p-0 !gap-0 bg-canvas border-l border-border-subtle flex flex-col h-full overflow-hidden"
       >
         {/* ── Header ── */}
-        <SheetHeader className="px-6 pt-6 pb-4 border-b border-border-subtle space-y-0">
+        <SheetHeader className="px-4 sm:px-6 pt-6 pb-4 border-b border-border-subtle space-y-0 shrink-0">
           <div className="flex items-center gap-2.5 mb-2">
-            <div className="flex items-center justify-center size-8 rounded-lg bg-accent-orange-muted text-accent-orange ring-1 ring-accent-orange-ring">
+            <div className="flex items-center justify-center size-8 rounded-lg bg-accent-orange-muted text-accent-orange ring-1 ring-accent-orange-ring shrink-0">
               <Zap className="size-4" />
             </div>
-            <SheetTitle className="text-foreground text-base font-semibold tracking-tight">
+            <SheetTitle className="text-foreground text-base font-semibold tracking-tight truncate">
               Configure Trigger
             </SheetTitle>
           </div>
-          <SheetDescription className="text-muted-foreground text-sm">
+          <SheetDescription className="text-muted-foreground text-xs leading-relaxed">
             Set up how this workflow starts. Choose a trigger type and give it a name.
           </SheetDescription>
         </SheetHeader>
 
         {/* ── Form Body ── */}
-        <div className="flex-1 px-6 py-6 flex flex-col gap-6 overflow-y-auto">
+        <div className="flex-1 px-4 sm:px-6 py-6 flex flex-col gap-6 overflow-y-auto">
           {/* Title Field */}
           <div className="flex flex-col gap-2">
             <Label
@@ -82,7 +88,7 @@ export function TriggerSheet({ open, onOpenChange }: TriggerProps) {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Start workflow..."
-              className="bg-surface border-border-subtle text-foreground placeholder:text-text-dim h-10 rounded-lg focus-visible:ring-accent-orange-ring focus-visible:border-accent-orange/50 transition-all"
+              className="bg-surface border-border-subtle text-foreground placeholder:text-text-dim h-10 rounded-lg focus-visible:ring-accent-orange-ring focus-visible:border-accent-orange/50 transition-all text-xs"
             />
           </div>
 
@@ -97,18 +103,18 @@ export function TriggerSheet({ open, onOpenChange }: TriggerProps) {
               id="trigger-type-button"
               type="button"
               onClick={() => setTypeOpen((v) => !v)}
-              className={`w-full flex items-center justify-between gap-3 h-10 px-3 rounded-lg bg-surface border text-foreground text-sm transition-all cursor-pointer outline-none ${
+              className={`w-full flex items-center justify-between gap-3 h-10 px-3 rounded-lg bg-surface border text-foreground text-xs sm:text-sm transition-all cursor-pointer outline-none ${
                 typeOpen
                   ? 'border-accent-orange/50 ring-2 ring-accent-orange-ring'
                   : 'border-border-subtle hover:border-[#3a3a3a]'
               }`}
             >
-              <span className="flex items-center gap-2.5 text-muted-foreground">
-                <span className="text-accent-orange flex">{selected.icon}</span>
-                {selected.label}
+              <span className="flex items-center gap-2.5 text-muted-foreground truncate">
+                <span className="text-accent-orange flex shrink-0">{selected.icon}</span>
+                <span className="truncate">{selected.label}</span>
               </span>
               <ChevronDown
-                className={`size-4 text-text-dim transition-transform duration-200 ${
+                className={`size-4 text-text-dim transition-transform duration-200 shrink-0 ${
                   typeOpen ? 'rotate-180' : ''
                 }`}
               />
@@ -132,7 +138,7 @@ export function TriggerSheet({ open, onOpenChange }: TriggerProps) {
                       }`}
                     >
                       <div
-                        className={`mt-0.5 flex items-center justify-center size-7 rounded-md ring-1 transition-colors ${
+                        className={`mt-0.5 flex items-center justify-center size-7 rounded-md ring-1 transition-colors shrink-0 ${
                           isActive
                             ? 'bg-accent-orange-muted ring-accent-orange-ring text-accent-orange'
                             : 'bg-surface-raised ring-border-subtle text-text-dim'
@@ -143,7 +149,7 @@ export function TriggerSheet({ open, onOpenChange }: TriggerProps) {
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between gap-2">
                           <span
-                            className={`text-sm font-medium ${
+                            className={`text-sm font-medium truncate ${
                               isActive ? 'text-foreground' : 'text-muted-foreground'
                             }`}
                           >
@@ -151,7 +157,7 @@ export function TriggerSheet({ open, onOpenChange }: TriggerProps) {
                           </span>
                           {isActive && <Check className="size-3.5 text-accent-orange shrink-0" />}
                         </div>
-                        <span className="text-xs text-text-dim mt-0.5 block leading-snug">
+                        <span className="text-xs text-text-dim mt-0.5 block leading-snug truncate">
                           {type.description}
                         </span>
                       </div>
@@ -192,17 +198,22 @@ export function TriggerSheet({ open, onOpenChange }: TriggerProps) {
         </div>
 
         {/* ── Footer ── */}
-        <div className="px-6 pb-6 pt-4 border-t border-border-subtle flex items-center gap-3">
+        <div className="px-4 sm:px-6 pb-6 pt-4 border-t border-border-subtle flex items-center gap-3 shrink-0">
           <Button
             variant="ghost"
-            className="flex-1 h-10 text-muted-foreground hover:text-foreground hover:bg-surface-raised border border-border-subtle rounded-lg"
+            className="flex-1 h-10 text-muted-foreground hover:text-foreground hover:bg-surface-raised border border-border-subtle rounded-lg text-xs"
             onClick={() => onOpenChange(false)}
           >
             Cancel
           </Button>
           <Button
-            className="flex-1 h-10 bg-accent-orange hover:bg-accent-orange-hover text-white font-semibold rounded-lg border-0 shadow-[0_4px_16px_rgba(249,115,22,0.3)] hover:shadow-[0_6px_20px_rgba(249,115,22,0.45)] hover:-translate-y-px transition-all"
-            onClick={() => onOpenChange(false)}
+            className="flex-1 h-10 bg-accent-orange hover:bg-accent-orange-hover text-white font-semibold rounded-lg border-0 shadow-[0_4px_16px_rgba(249,115,22,0.3)] hover:shadow-[0_6px_20px_rgba(249,115,22,0.45)] hover:-translate-y-px transition-all text-xs"
+            onClick={() => {
+              onSaveTrigger?.({ title, type: selectedType })
+              setTitle('')
+              setSelectedType('manual')
+              onOpenChange(false)
+            }}
           >
             <Zap className="size-3.5" />
             Save Trigger

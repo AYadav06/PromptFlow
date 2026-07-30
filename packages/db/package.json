@@ -2,19 +2,20 @@
   "name": "@repo/db",
   "version": "1.0.0",
   "description": "",
-  "main": "index.ts",
-  "private":true,
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
   "scripts": {
-    "build":"tsc",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "tsc"
   },
-  "exports":{
-  ".":"./index.ts",
-  "./models/*":"./models/*.ts"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "dependencies": {
     "mongoose": "^9.7.4"
   },
